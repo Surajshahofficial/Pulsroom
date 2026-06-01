@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#05070A">
+  <meta name="description" content="Pulseroom — A shared emotional space where friends' moods generate live collaborative generative art together.">
+  <title>Pulseroom — Your Emotions, Shared in Real Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Mobile frame simulation -->
+    <div id="mobile-wrapper">
+      <div id="status-bar">
+        <span class="status-time" id="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="white"><rect x="0" y="3" width="3" height="9" rx="1" opacity="0.4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" opacity="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 2.4C10.6 2.4 13 3.5 14.6 5.3L16 3.9C14 1.5 11.1 0 8 0S2 1.5 0 3.9L1.4 5.3C3 3.5 5.4 2.4 8 2.4z"/><path d="M8 5.2C9.8 5.2 11.5 5.9 12.7 7.1L14.1 5.7C12.5 4.1 10.3 3.2 8 3.2s-4.5.9-6.1 2.5L3.3 7.1C4.5 5.9 6.2 5.2 8 5.2z"/><circle cx="8" cy="10" r="2"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="white"><rect x="0" y="1" width="22" height="10" rx="2" stroke="white" stroke-width="1" fill="none" opacity="0.5"/><rect x="22.5" y="4" width="2" height="4" rx="1" opacity="0.5"/><rect x="1" y="2" width="20" height="8" rx="1.5" fill="white"/></svg>
+        </div>
+      </div>
+
+      <!-- Screen Container -->
+      <div id="screen-container">
+        <!-- Screens will be injected by JS -->
+      </div>
+
+      <!-- Bottom Navigation (shown after onboarding) -->
+      <nav id="bottom-nav" class="hidden">
+        <div class="nav-items">
+          <button class="nav-item active" data-tab="home" onclick="window.pulseroom.navigateTab('home')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-tab="pulses" onclick="window.pulseroom.navigateTab('pulses')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Pulses</span>
+          </button>
+          <button class="nav-item nav-create" data-tab="create" onclick="window.pulseroom.navigateTab('create')">
+            <div class="create-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <span>Create</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="window.pulseroom.navigateTab('settings')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+          <button class="nav-item" data-tab="profile" onclick="window.pulseroom.navigateTab('profile')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Toast notification -->
+      <div id="toast" class="toast hidden">
+        <span id="toast-content"></span>
+      </div>
+
+      <!-- Create action sheet -->
+      <div id="create-sheet" class="action-sheet hidden">
+        <div class="sheet-backdrop" onclick="window.pulseroom.closeCreateSheet()"></div>
+        <div class="sheet-content">
+          <div class="sheet-handle"></div>
+          <h3>Create</h3>
+          <button class="sheet-btn" onclick="window.pulseroom.showScreen('share')">
+            <span class="sheet-btn-icon">✨</span>
+            <div>
+              <div class="sheet-btn-title">New Pulse</div>
+              <div class="sheet-btn-sub">Share your current vibe</div>
+            </div>
+          </button>
+          <button class="sheet-btn" onclick="window.pulseroom.showScreen('share')">
+            <span class="sheet-btn-icon">🎨</span>
+            <div>
+              <div class="sheet-btn-title">Share Moment</div>
+              <div class="sheet-btn-sub">Post your canvas art</div>
+            </div>
+          </button>
+          <button class="sheet-btn" onclick="window.pulseroom.showScreen('roomDiscovery')">
+            <span class="sheet-btn-icon">🌐</span>
+            <div>
+              <div class="sheet-btn-title">Create Room</div>
+              <div class="sheet-btn-sub">Start a new vibe space</div>
+            </div>
+          </button>
+          <button class="sheet-cancel" onclick="window.pulseroom.closeCreateSheet()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Particle canvas overlay -->
+      <canvas id="particle-canvas"></canvas>
+    </div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/screens/splash.js"></script>
+  <script src="js/screens/login.js"></script>
+  <script src="js/screens/onboarding.js"></script>
+  <script src="js/screens/moodSelection.js"></script>
+  <script src="js/screens/liveRoom.js"></script>
+  <script src="js/screens/canvas.js"></script>
+  <script src="js/screens/roomDiscovery.js"></script>
+  <script src="js/screens/trending.js"></script>
+  <script src="js/screens/profile.js"></script>
+  <script src="js/screens/profileEssence.js"></script>
+  <script src="js/screens/moodInsights.js"></script>
+  <script src="js/screens/friendPulses.js"></script>
+  <script src="js/screens/gallery.js"></script>
+  <script src="js/screens/share.js"></script>
+  <script src="js/screens/aura.js"></script>
+  <script src="js/screens/roomCustomize.js"></script>
+  <script src="js/screens/aiAvatar.js"></script>
+  <script src="js/screens/settings.js"></script>
+  <script src="js/screens/designSystem.js"></script>
+  <script src="js/screens/feed.js"></script>
+  <script src="js/screens/discussion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
